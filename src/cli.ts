@@ -31,7 +31,7 @@ let weStartedChrome = false;
 function ensureApiKey() {
   const key = process.env[config.anthropic.api_key_env];
   if (!key) {
-    throw new Error(`Set ${config.anthropic.api_key_env} before running droid-browse commands.`);
+    throw new Error(`Set ${config.anthropic.api_key_env} before running browser commands.`);
   }
 
   if (config.anthropic.api_key_env !== 'ANTHROPIC_API_KEY') {
@@ -113,6 +113,7 @@ function buildChromeArgs(port: number, profileDir: string) {
   const args = [
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${profileDir}`,
+    '--profile-directory=Default',
     '--no-first-run',
     '--no-default-browser-check',
     '--disable-background-networking',
@@ -362,15 +363,15 @@ async function status(): Promise<CommandResult> {
 }
 
 function printUsage() {
-  console.log(`\ndroid-browse CLI\n`);
+  console.log(`\nBrowser Skill CLI\n`);
   console.log('Usage:');
-  console.log('  droid-browse navigate <url>');
-  console.log('  droid-browse act "<action>"');
-  console.log('  droid-browse extract "<instruction>" "{\\"field\\":\\"type\\"}"');
-  console.log('  droid-browse observe "<goal>"');
-  console.log('  droid-browse screenshot');
-  console.log('  droid-browse status');
-  console.log('  droid-browse close');
+  console.log('  browser navigate <url>');
+  console.log('  browser act "<action>"');
+  console.log('  browser extract "<instruction>" "{\\"field\\":\\"type\\"}"');
+  console.log('  browser observe "<goal>"');
+  console.log('  browser screenshot');
+  console.log('  browser status');
+  console.log('  browser close');
 }
 
 async function main() {
@@ -387,19 +388,19 @@ async function main() {
   try {
     switch (command) {
       case 'navigate':
-        if (args.length < 2) throw new Error('Usage: droid-browse navigate <url>');
+        if (args.length < 2) throw new Error('Usage: browser navigate <url>');
         result = await navigate(args[1]);
         break;
       case 'act':
-        if (args.length < 2) throw new Error('Usage: droid-browse act "<action>"');
+        if (args.length < 2) throw new Error('Usage: browser act "<action>"');
         result = await act(args.slice(1).join(' '));
         break;
       case 'extract':
-        if (args.length < 2) throw new Error('Usage: droid-browse extract "<instruction>" [schema]');
+        if (args.length < 2) throw new Error('Usage: browser extract "<instruction>" [schema]');
         result = await extract(args[1], args[2]);
         break;
       case 'observe':
-        if (args.length < 2) throw new Error('Usage: droid-browse observe "<goal>"');
+        if (args.length < 2) throw new Error('Usage: browser observe "<goal>"');
         result = await observe(args.slice(1).join(' '));
         break;
       case 'screenshot':

@@ -1,9 +1,9 @@
 ---
-name: droid-browse
+name: browser
 description: Control a Chrome session via Stagehand to browse, act, extract, and screenshot on demand inside the Factory CLI.
 ---
 
-# Skill: Droid Browse
+# Skill: Browser
 
 Use this skill when you need live browser automation during a Factory session—opening sites, clicking through flows, gathering structured data, or capturing screenshots.
 

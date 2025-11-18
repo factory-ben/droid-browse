@@ -4,7 +4,7 @@
   "description": "Factory Droid browser automation skill packaged for reuse",
   "type": "module",
   "bin": {
-    "droid-browse": "./dist/cli.js"
+    "browser": "./dist/cli.js"
   },
   "scripts": {
     "build": "tsc --project tsconfig.json",
