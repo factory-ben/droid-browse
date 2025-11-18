@@ -1,0 +1,36 @@
+{
+  "name": "droid-browse",
+  "version": "0.1.0",
+  "description": "Factory Droid browser automation skill packaged for reuse",
+  "type": "module",
+  "bin": {
+    "droid-browse": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "lint": "tsc --noEmit",
+    "start": "node ./dist/cli.js"
+  },
+  "keywords": [
+    "factory",
+    "droid",
+    "browser",
+    "stagehand",
+    "automation"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@browserbasehq/stagehand": "^2.5.2",
+    "dotenv": "^16.4.5",
+    "js-yaml": "^4.1.0",
+    "sharp": "^0.34.4",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.8.6",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,20 @@
+enabled: true
+
+anthropic:
+  api_key_env: "ANTHROPIC_API_KEY"
+  model: "anthropic/claude-haiku-4-5-20251001"
+  max_retries: 3
+
+browser:
+  cdp_port: 9222
+  reuse_existing_chrome: true
+  profile_dir: ".chrome-profile"
+  downloads_dir: "agent/downloads"
+  screenshots_dir: "agent/browser_screenshots"
+  headless: false
+
+stagehand:
+  env: "LOCAL"
+  verbose: 0
+  navigation_timeout_ms: 60000
+  screenshot_max_dimension: 2000
