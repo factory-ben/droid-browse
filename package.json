@@ -4,13 +4,13 @@
   "description": "Factory Droid browser automation skill packaged for reuse",
   "type": "module",
   "bin": {
-    "browser": "./dist/cli.js"
+    "browser": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc --project tsconfig.json",
-    "dev": "tsx src/cli.ts",
+    "dev": "tsx src/index.ts",
     "lint": "tsc --noEmit",
-    "start": "node ./dist/cli.js"
+    "start": "node ./dist/index.js"
   },
   "keywords": [
     "factory",

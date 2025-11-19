@@ -31,11 +31,11 @@ The assistant will route through `droid-browse`, keep Chrome open between steps,
 You can also run it directly (handy for `droid exec` or CI):
 
 ```bash
-node dist/cli.js navigate https://news.ycombinator.com/
-node dist/cli.js act "Click the first story"
-node dist/cli.js extract "Summarize the discussion in 3 bullets"
-node dist/cli.js screenshot
-node dist/cli.js close
+node dist/index.js navigate https://news.ycombinator.com/
+node dist/index.js act "Click the first story"
+node dist/index.js extract "Summarize the discussion in 3 bullets"
+node dist/index.js screenshot
+node dist/index.js close
 ```
 
 Each command prints JSON with `success`, status text, optional data payloads, and screenshot paths under `agent/browser_screenshots`.
@@ -49,6 +49,6 @@ Each command prints JSON with `success`, status text, optional data payloads, an
 
 - `npm run dev` — run via `tsx src/cli.ts`
 - `npm run build` — emit `dist/`
-- `npm start` — alias for `node dist/cli.js`
+- `npm start` — alias for `node dist/index.js`
 
 MIT License.

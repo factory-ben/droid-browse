@@ -278,28 +278,50 @@ async function act(action: string): Promise<CommandResult> {
   };
 }
 
+function parseSchemaType(typeStr: string): any {
+  // Handle array types
+  if (typeStr.startsWith('array') || typeStr.includes('[]')) {
+    // For now, treat arrays as flexible arrays that can contain any objects
+    return z.array(z.any());
+  }
+  
+  // Handle basic types
+  switch (typeStr.toLowerCase()) {
+    case 'string':
+      return z.string();
+    case 'number':
+      return z.number();
+    case 'boolean':
+      return z.boolean();
+    case 'object':
+      return z.object({});
+    default:
+      // If we don't recognize the type, use z.any() to let Stagehand handle it
+      return z.any();
+  }
+}
+
 async function extract(instruction: string, schemaArg?: string): Promise<CommandResult> {
   const { page } = await initBrowser();
   const extractOptions: any = { instruction };
 
   if (schemaArg) {
     try {
-      const parsed = JSON.parse(schemaArg) as Record<string, string>;
+      const parsed = JSON.parse(schemaArg) as Record<string, any>;
       const zodSchema: Record<string, any> = {};
 
-      Object.entries(parsed).forEach(([key, type]) => {
-        switch (type) {
-          case 'string':
-            zodSchema[key] = z.string();
-            break;
-          case 'number':
-            zodSchema[key] = z.number();
-            break;
-          case 'boolean':
-            zodSchema[key] = z.boolean();
-            break;
-          default:
-            console.warn(`Unsupported schema type for ${key}: ${type}`);
+      Object.entries(parsed).forEach(([key, value]) => {
+        if (typeof value === 'string') {
+          zodSchema[key] = parseSchemaType(value);
+        } else if (typeof value === 'object' && !Array.isArray(value)) {
+          // Handle nested objects
+          zodSchema[key] = z.object(
+            Object.fromEntries(
+              Object.entries(value).map(([k, v]) => [k, parseSchemaType(String(v))])
+            )
+          );
+        } else {
+          zodSchema[key] = z.any();
         }
       });
 
